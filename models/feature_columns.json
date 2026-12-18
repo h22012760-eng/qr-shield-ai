@@ -1,0 +1,18 @@
+[
+  "url_length",
+  "hostname_length",
+  "path_length",
+  "subdomain_count",
+  "https_flag",
+  "digit_count",
+  "special_char_count",
+  "has_ip_address",
+  "has_shortener",
+  "suspicious_keyword",
+  "tld_length",
+  "query_length",
+  "fragment_present",
+  "double_slash_in_path",
+  "at_symbol",
+  "hyphen_count"
+]
