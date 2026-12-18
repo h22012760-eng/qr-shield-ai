@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scanner — QR Shield AI</title>
+    <meta
+      name="description"
+      content="Upload a QR code image to analyze it for phishing and security risks."
+    />
+    <meta property="og:title" content="Scanner — QR Shield AI" />
+    <meta
+      property="og:description"
+      content="Upload a QR code image to analyze it for phishing and security risks."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <svg
+            class="brand-icon"
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title">QR Shield AI</span>
+            <span class="brand-subtitle">
+              AI-Based QR Code Phishing Detection &amp; Security Analysis
+            </span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="why-qr-ai.html" class="nav-link">Why QR-AI</a>
+          <a href="working.html" class="nav-link">Working</a>
+          <a href="scanner.html" class="nav-link">Scanner</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <section class="page-header-block" aria-labelledby="scanner-title">
+          <h1 class="page-title" id="scanner-title">QR Code Security Scanner</h1>
+          <p class="page-intro-lead">
+            Upload a QR code image to analyze it for phishing and security risks.
+          </p>
+        </section>
+
+        <div class="scanner-grid">
+          <!-- Left Column: Upload Card -->
+          <section class="scanner-card" aria-labelledby="upload-card-heading">
+            <h2 class="scanner-card-heading" id="upload-card-heading">Upload QR Code</h2>
+
+            <label for="qr-file-input" class="drop-zone" id="drop-zone">
+              <input
+                type="file"
+                id="qr-file-input"
+                class="file-input"
+                accept=".png,.jpg,.jpeg,.bmp,.webp,image/png,image/jpeg,image/bmp,image/webp"
+              />
+              <span class="drop-zone-text">
+                Click to upload or drag a QR image here (PNG, JPG, BMP, WEBP)
+              </span>
+            </label>
+
+            <div class="preview-container" id="preview-container" hidden>
+              <img
+                id="qr-preview"
+                class="qr-preview"
+                src=""
+                alt="Uploaded QR code preview"
+              />
+            </div>
+
+            <p class="file-info" id="file-info">No file selected.</p>
+
+            <button type="button" id="analyze-btn" class="scanner-btn-primary">
+              Analyze QR Code
+            </button>
+
+            <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- Right Column: Security Analysis Result Card -->
+          <section class="scanner-card" aria-labelledby="results-card-heading">
+            <h2 class="scanner-card-heading" id="results-card-heading">
+              Security Analysis Result
+            </h2>
+
+            <div class="result-banner" id="result-placeholder">
+              No QR code analyzed yet.
+            </div>
+
+            <dl class="result-details" id="result-details">
+              <div class="result-row">
+                <dt class="result-label">Verdict</dt>
+                <dd class="result-value">
+                  <span class="verdict-tag" id="result-verdict">—</span>
+                </dd>
+              </div>
+
+              <div class="result-row result-row-stack">
+                <div class="result-row-top">
+                  <dt class="result-label">Risk Score (0–100)</dt>
+                  <dd class="result-value result-score" id="result-risk-score">—</dd>
+                </div>
+                <div class="risk-bar-track" aria-hidden="true">
+                  <div class="risk-bar-fill" id="risk-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="result-row">
+                <dt class="result-label">ML Phishing Probability</dt>
+                <dd class="result-value result-score" id="result-ml-prob">—</dd>
+              </div>
+
+              <div class="result-row">
+                <dt class="result-label">Domain Age</dt>
+                <dd class="result-value result-score" id="result-domain-age">—</dd>
+              </div>
+
+              <div class="result-row">
+                <dt class="result-label">SSL Status</dt>
+                <dd class="result-value" id="result-ssl-status">—</dd>
+              </div>
+
+              <div class="result-row result-row-stack">
+                <dt class="result-label">Decoded URL / Payload</dt>
+                <dd class="result-value payload-box" id="result-url">—</dd>
+              </div>
+            </dl>
+
+            <div class="result-section">
+              <h3 class="result-subheading">Security Reasons</h3>
+              <ul class="reasons-list" id="security-reasons">
+                <li class="reasons-placeholder">
+                  Reasons will appear here after analysis.
+                </li>
+              </ul>
+            </div>
+
+            <details class="technical-details" id="technical-details">
+              <summary class="technical-summary">Technical Details</summary>
+              <div class="technical-body">
+                <div class="technical-block">
+                  <div class="technical-label">Extracted URL Features</div>
+                  <div class="features-kv-wrap" id="extracted-features">
+                    <p class="technical-empty">No URL features extracted yet.</p>
+                  </div>
+                </div>
+
+                <div class="technical-block">
+                  <div class="technical-label">Threat Intelligence</div>
+                  <div class="threat-summary-wrap" id="threat-intel-summary">
+                    <p class="technical-empty">No threat intelligence data yet.</p>
+                  </div>
+                </div>
+
+                <div class="technical-block">
+                  <div class="technical-label">Raw JSON Response</div>
+                  <pre class="technical-content" id="raw-json">—</pre>
+                </div>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <p class="footer-title">QR Shield AI</p>
+            <p class="footer-subtitle">
+              AI-Based QR Code Phishing Detection &amp; Security Analysis System
+            </p>
+            <p class="footer-disclaimer">
+              Developed for educational and security awareness purposes. Analysis results are risk
+              estimates and do not guarantee 100% safety.
+            </p>
+          </div>
+
+          <div class="footer-right">
+            <nav class="footer-links" aria-label="Footer Navigation">
+              <a href="faq.html" class="footer-link">FAQ</a>
+              <a href="privacy.html" class="footer-link">Privacy Policy</a>
+            </nav>
+
+            <a
+              href="mailto:ameerhamza.ai@outlook.com"
+              class="footer-icon-btn"
+              title="Contact Email"
+              aria-label="Contact Email"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">&copy; 2026 QR Shield AI. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./navbar.js"></script>
+    <script src="./scanner.js"></script>
+  </body>
+</html>
